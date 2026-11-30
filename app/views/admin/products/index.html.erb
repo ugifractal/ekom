@@ -1,0 +1,80 @@
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-bold">Produk</h1>
+  <%= link_to "Tambah Produk", new_admin_product_path, class: "bg-gray-900 text-white px-4 py-2 rounded hover:bg-gray-700" %>
+</div>
+
+<div class="bg-white rounded-lg shadow overflow-x-auto">
+  <table class="w-full text-left">
+    <thead class="bg-gray-50 text-gray-600 text-sm uppercase">
+      <tr>
+        <th class="px-4 py-3">Gambar</th>
+        <th class="px-4 py-3">Nama</th>
+        <th class="px-4 py-3">Harga</th>
+        <th class="px-4 py-3">Stok per Lokasi</th>
+        <th class="px-4 py-3">Dibuat</th>
+        <th class="px-4 py-3"></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @products.each do |product| %>
+        <tr class="border-t">
+          <td class="px-4 py-3">
+            <% if product.image.present? %>
+              <%= image_tag product_image_url(product, :thumb), alt: product.name, class: "h-12 w-12 object-cover rounded" %>
+            <% else %>
+              <span class="text-gray-400 text-sm">-</span>
+            <% end %>
+          </td>
+          <td class="px-4 py-3 font-medium"><%= product.name %></td>
+          <td class="px-4 py-3"><%= number_to_currency(product.price) %></td>
+          <td class="px-4 py-3 text-sm">
+            <% stock_rows = product.stock_per_location %>
+            <% if stock_rows.any? %>
+              <div class="space-y-0.5">
+                <% stock_rows.each do |row| %>
+                  <div class="flex justify-between gap-4">
+                    <span class="text-gray-500"><%= row[:location].name %></span>
+                    <span class="font-mono <%= row[:stock].zero? ? "text-gray-400" : "text-gray-900" %>"><%= row[:stock] %></span>
+                  </div>
+                <% end %>
+              </div>
+            <% else %>
+              <span class="text-gray-400">Belum ada lokasi</span>
+            <% end %>
+          </td>
+          <td class="px-4 py-3 text-sm text-gray-500"><%= l(product.created_at, format: :short) %></td>
+          <td class="px-4 py-3 text-right space-x-3 whitespace-nowrap">
+            <%= link_to "Lihat", admin_product_path(product), class: "text-blue-600 hover:underline" %>
+            <%= link_to "Edit", edit_admin_product_path(product), class: "text-blue-600 hover:underline" %>
+            <%= button_to "Hapus", admin_product_path(product), method: :delete, class: "text-red-600 hover:underline", form_class: "inline" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <% if @products.empty? %>
+    <p class="px-4 py-6 text-gray-500">Belum ada produk.</p>
+  <% end %>
+</div>
+
+<% if @total_pages > 1 %>
+  <% first_item = ((@page - 1) * @per_page) + 1 %>
+  <% last_item = first_item + @products.size - 1 %>
+  <div class="mt-4 flex items-center justify-between text-sm text-gray-600">
+    <span>Menampilkan <%= first_item %>–<%= last_item %> dari <%= @total_products %> produk</span>
+    <div class="flex items-center gap-3">
+      <% if @page > 1 %>
+        <%= link_to "← Sebelumnya", admin_products_path(page: @page - 1), class: "text-blue-600 hover:underline" %>
+      <% else %>
+        <span class="text-gray-400">← Sebelumnya</span>
+      <% end %>
+      <span>Halaman <%= @page %> dari <%= @total_pages %></span>
+      <% if @page < @total_pages %>
+        <%= link_to "Berikutnya →", admin_products_path(page: @page + 1), class: "text-blue-600 hover:underline" %>
+      <% else %>
+        <span class="text-gray-400">Berikutnya →</span>
+      <% end %>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,6 @@
+one:
+  user: customer
+  status: pending
+  total: 1.5
+  address: MyText
+  payment_method: transfer

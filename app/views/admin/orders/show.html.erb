@@ -1,0 +1,50 @@
+<div class="flex items-center justify-between mb-6">
+  <h1 class="text-2xl font-bold">Pesanan #<%= @order.id %></h1>
+  <%= link_to "Kembali", admin_orders_path, class: "text-gray-600 hover:underline" %>
+</div>
+
+<div class="bg-white rounded-lg shadow p-6 max-w-3xl space-y-4">
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <p><span class="font-medium">Pembeli:</span> <%= @order.customer_name.presence || @order.user.email %></p>
+    <p><span class="font-medium">Email:</span> <%= @order.user.email %></p>
+    <p><span class="font-medium">No. WhatsApp:</span> <%= @order.customer_phone.presence || "-" %></p>
+    <p><span class="font-medium">Metode:</span> <%= @order.payment_method %></p>
+    <p class="sm:col-span-2"><span class="font-medium">Alamat:</span> <%= @order.address %></p>
+    <p class="sm:col-span-2"><span class="font-medium">Catatan:</span> <%= @order.notes.presence || "-" %></p>
+    <p><span class="font-medium">Tanggal:</span> <%= l(@order.created_at, format: :long) %></p>
+  </div>
+
+  <div>
+    <h2 class="font-medium mb-2">Item</h2>
+    <table class="w-full text-left text-sm border-t">
+      <thead class="text-gray-600">
+        <tr>
+          <th class="py-2">Produk</th>
+          <th class="py-2">Harga</th>
+          <th class="py-2">Qty</th>
+          <th class="py-2 text-right">Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @order.order_items.each do |item| %>
+          <tr class="border-t">
+            <td class="py-2"><%= item.name %></td>
+            <td class="py-2"><%= number_to_currency(item.price) %></td>
+            <td class="py-2"><%= item.quantity %></td>
+            <td class="py-2 text-right"><%= number_to_currency(item.subtotal) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+
+    <p class="text-right font-bold mt-3">Total: <%= number_to_currency(@order.total) %></p>
+  </div>
+
+  <%= form_with model: [:admin, @order], class: "flex items-end gap-3 pt-3 border-t" do |f| %>
+    <div>
+      <%= f.label :status, "Status", class: "block text-sm font-medium mb-1" %>
+      <%= f.select :status, Order::STATUSES, {}, class: "border rounded px-3 py-2" %>
+    </div>
+    <%= f.submit "Simpan", class: "bg-gray-900 text-white px-4 py-2 rounded hover:bg-gray-700 cursor-pointer" %>
+  <% end %>
+</div>

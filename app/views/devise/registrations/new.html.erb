@@ -1,0 +1,43 @@
+<div class="min-h-screen bg-gray-50 flex items-center justify-center p-6">
+  <div class="bg-white rounded-lg shadow p-8 max-w-md w-full">
+    <h2 class="text-2xl font-bold mb-6 text-center">Sign up</h2>
+
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+      <%= render "devise/shared/error_messages", resource: resource %>
+      <div class="space-y-4">
+        <div>
+          <p class="text-sm font-medium text-gray-700">Email address</p>
+          <p><%= f.email_field :email, autofocus: true, class: "block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" %></p>
+        </div>
+
+        <div>
+          <p class="text-sm font-medium text-gray-700">Password</p>
+          <p><%= f.password_field :password, class: "block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" %></p>
+        </div>
+
+        <div>
+          <p class="text-sm font-medium text-gray-700">Password confirmation</p>
+          <p><%= f.password_field :password_confirmation, class: "block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500" %></p>
+        </div>
+
+        <% if @minimum_password_length %>
+          <div>
+            <p><em class="text-sm text-gray-500">(<%= @minimum_password_length %> characters minimum)</em></p>
+          </div>
+        <% end %>
+
+        <div>
+          <p><%= f.submit "Sign up", class: "w-full flex items-center justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700" %></p>
+        </div>
+      </div>
+    <% end %>
+
+    <div class="mt-6 text-center">
+      <p class="text-sm text-gray-500">
+        Already have an account? <%= link_to "Log in", new_user_session_path, class: "font-medium text-blue-600 hover:underline" %>
+      </p>
+    </div>
+  </div>
+</div>
+
+<%= render "devise/shared/links" %>

@@ -1,0 +1,28 @@
+<%= form_with model: [:admin, location], class: "space-y-4" do |f| %>
+  <% if location.errors.any? %>
+    <div class="rounded bg-red-100 text-red-800 px-4 py-3">
+      <p class="font-medium"><%= pluralize(location.errors.count, "error") %> membuat lokasi gagal disimpan:</p>
+      <ul class="list-disc list-inside mt-1 text-sm">
+        <% location.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :name, "Nama Lokasi", class: "block text-sm font-medium mb-1" %>
+    <%= f.text_field :name, class: "w-full border rounded px-3 py-2", placeholder: "Contoh: Gudang Utama" %>
+  </div>
+
+  <div>
+    <%= f.label :handle, "Handle", class: "block text-sm font-medium mb-1" %>
+    <%= f.text_field :handle, class: "w-full border rounded px-3 py-2", placeholder: "gudang-utama" %>
+    <small class="text-gray-500 text-xs mt-1 block">Huruf kecil, angka, dan tanda hubung. Harus unik. Kosongkan untuk dibuat otomatis dari nama.</small>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <%= f.submit "Simpan", class: "bg-gray-900 text-white px-4 py-2 rounded hover:bg-gray-700 cursor-pointer" %>
+    <%= link_to "Batal", admin_locations_path, class: "text-gray-600 hover:underline" %>
+  </div>
+<% end %>

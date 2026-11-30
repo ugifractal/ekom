@@ -1,0 +1,9 @@
+admin:
+  email: admin@example.com
+  encrypted_password: <%= BCrypt::Password.create("password123") %>
+  admin: true
+
+customer:
+  email: customer@example.com
+  encrypted_password: <%= BCrypt::Password.create("password123") %>
+  admin: false

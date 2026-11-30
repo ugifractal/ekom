@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Admin - Ekom" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
+  </head>
+
+  <body class="bg-gray-100 min-h-screen">
+    <nav class="bg-gray-900 text-white">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-6">
+          <%= link_to "Ekom Admin", admin_path, class: "font-bold text-lg" %>
+          <%= link_to "Produk", admin_products_path, class: "hover:text-gray-300" %>
+          <%= link_to "Pesanan", admin_orders_path, class: "hover:text-gray-300" %>
+          <%= link_to "Lokasi", admin_locations_path, class: "hover:text-gray-300" %>
+          <%= link_to "Inventory Sync", admin_inventory_sync_runners_path, class: "hover:text-gray-300" %>
+        </div>
+        <div class="flex items-center gap-4 text-sm">
+          <%= link_to "Lihat Toko", root_path, class: "hover:text-gray-300" %>
+          <span><%= current_user.email %></span>
+          <%= button_to "Keluar", destroy_user_session_path, method: :delete, class: "bg-red-600 px-3 py-1 rounded hover:bg-red-700" %>
+        </div>
+      </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+      <% if notice.present? %>
+        <p class="mb-4 rounded bg-green-100 text-green-800 px-4 py-3"><%= notice %></p>
+      <% end %>
+      <% if alert.present? %>
+        <p class="mb-4 rounded bg-red-100 text-red-800 px-4 py-3"><%= alert %></p>
+      <% end %>
+
+      <%= yield %>
+    </main>
+  </body>
+</html>

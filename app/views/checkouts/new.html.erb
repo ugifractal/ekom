@@ -1,0 +1,50 @@
+<h1 class="text-2xl font-bold mb-6">Checkout</h1>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+  <div class="lg:col-span-2 bg-white border rounded-lg p-6">
+    <h2 class="text-lg font-medium mb-4">Data Pengiriman</h2>
+
+    <%= form_with url: checkout_path, method: :post, class: "space-y-4" do |f| %>
+      <div>
+        <%= f.label :customer_name, "Nama", class: "block text-sm font-medium mb-1" %>
+        <%= f.text_field :customer_name, required: true, class: "w-full border rounded px-3 py-2" %>
+      </div>
+
+      <div>
+        <%= f.label :customer_phone, "Nomor WhatsApp", class: "block text-sm font-medium mb-1" %>
+        <%= f.telephone_field :customer_phone, required: true, placeholder: "0812xxxxxxx", class: "w-full border rounded px-3 py-2" %>
+      </div>
+
+      <div>
+        <%= f.label :address, "Alamat Lengkap", class: "block text-sm font-medium mb-1" %>
+        <%= f.text_area :address, rows: 3, required: true, class: "w-full border rounded px-3 py-2" %>
+      </div>
+
+      <div>
+        <%= f.label :notes, "Catatan (opsional)", class: "block text-sm font-medium mb-1" %>
+        <%= f.text_area :notes, rows: 2, class: "w-full border rounded px-3 py-2" %>
+      </div>
+
+      <%= f.submit "Pesan via WhatsApp", class: "bg-green-600 text-white px-5 py-2 rounded hover:bg-green-700 cursor-pointer" %>
+      <p class="text-xs text-gray-500">Order will be sent to the store's WhatsApp for confirmation.</p>
+    <% end %>
+  </div>
+
+  <div class="bg-white border rounded-lg p-6 h-fit">
+    <h2 class="text-lg font-medium mb-4">Ringkasan Pesanan</h2>
+
+    <ul class="divide-y text-sm">
+      <% @cart_items.each do |item| %>
+        <li class="py-2 flex justify-between gap-3">
+          <span><%= item.product.name %> <span class="text-gray-500">x<%= item.quantity %></span></span>
+          <span class="whitespace-nowrap"><%= number_to_currency(item.product.price * item.quantity) %></span>
+        </li>
+      <% end %>
+    </ul>
+
+    <p class="mt-4 pt-4 border-t flex justify-between font-bold">
+      <span>Total</span>
+      <span><%= number_to_currency(@total) %></span>
+    </p>
+  </div>
+</div>

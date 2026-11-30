@@ -1,0 +1,18 @@
+:verbose: true
+:default: &default
+  :concurrency: 5
+  :queue_timeout: 30
+  :schedule_path: /tmp/sidekiq_schedule.yml
+  :pidfile_path: /tmp/sidekiq.pid
+  :logfile_path: log/sidekiq.log
+  :schedule_file: /tmp/sidekiq_schedule.yml
+  :timeout: 30
+  :schedule_timeout: 5
+
+:production:
+  <<: *default
+  :concurrency: 10
+
+:development:
+  <<: *default
+  :concurrency: 10

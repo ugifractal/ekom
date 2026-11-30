@@ -1,0 +1,19 @@
+<p class="mb-6"><%= link_to "&larr; Kembali ke produk".html_safe, products_path, class: "text-blue-600 hover:underline" %></p>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+  <div>
+    <% if @product.image.present? %>
+      <%= image_tag @product.image_url, alt: @product.name, class: "w-full rounded-lg border object-cover" %>
+    <% else %>
+      <div class="w-full h-72 bg-gray-100 rounded-lg flex items-center justify-center text-gray-400">Tanpa gambar</div>
+    <% end %>
+  </div>
+
+  <div>
+    <h1 class="text-3xl font-bold mb-2"><%= @product.name %></h1>
+    <p class="text-2xl font-bold mb-4"><%= number_to_currency(@product.price) %></p>
+    <p class="text-gray-700 mb-6"><%= @product.description %></p>
+
+    <%= button_to "Tambah ke Keranjang", add_cart_path(product_id: @product.id), method: :post, class: "bg-gray-900 text-white px-5 py-2 rounded hover:bg-gray-700 cursor-pointer" %>
+  </div>
+</div>
