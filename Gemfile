@@ -28,7 +28,7 @@ gem "shrine", "~> 3.6"
 gem "image_processing", "~> 1.12"
 gem "ruby-vips", "~> 2.2"
 # json 3.x drops options ActiveSupport 8.0 still uses (quirks_mode)
-gem "json", "~> 2.9"
+gem "json", "~> 3.2"
 
 # Use Active Model has_securepassword [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 gem "bcrypt", "~> 3.1.7"
