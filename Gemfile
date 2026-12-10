@@ -24,7 +24,7 @@ gem "sidekiq"
 # CSV parsing (Ruby 3.4+ no longer ships it as a default gem)
 gem "csv"
 # File uploads
-gem "shrine", "~> 3.6"
+gem "shrine", "~> 3.12"
 gem "image_processing", "~> 1.12"
 gem "ruby-vips", "~> 2.2"
 # json 3.x drops options ActiveSupport 8.0 still uses (quirks_mode)
